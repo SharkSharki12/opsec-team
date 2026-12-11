@@ -27,7 +27,7 @@
     {
       "id": "bismarck",
       "name": "Bismarck",
-      "level": 34,
+      "level": 30,
       "order": 5
     },
     {
@@ -82,7 +82,7 @@
         "franceball": 76,
         "rafale": 71,
         "frostos": 8,
-        "bismarck": 34,
+        "bismarck": 30,
         "aurele": 100,
         "mmxihh82z": 79,
         "mmxihhjci": 98,
