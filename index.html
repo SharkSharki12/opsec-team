@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPSEC de la Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sec, clair, un tableau de surveillance entre potes
+   IDEA: le panneau d'affichage d'une gare — chaque membre est une ligne, son niveau une barre
+   PICTURE: la liste des barres en grand + la courbe qui suit les jours
+   COLOUR/TYPE: blanc, noir, rouge signal ; Archivo large pour les chiffres, Inter pour le texte
+   LAYOUT: bandeau date en haut, score global, barres, graphique, pied */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--amb:#f2a900;--grn:#14a44d;--blu:light-dark(#1240e0,#6f8dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;transition:transform .15s,background .2s,opacity .2s}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);padding-bottom:0}
+.hd{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.date{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.date small{display:block;font:600 15px/1.4 Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-bottom:6px}
+.adm{background:var(--ink);color:var(--bg)}
+body.admin .adm{background:var(--red);color:#fff}
+.status{font-size:14px;color:var(--mute);margin-top:6px;min-height:22px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;margin-top:28px;padding:22px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.big{font-size:clamp(64px,12vw,128px);line-height:.9}
+.big sup{font-size:.32em;vertical-align:top;margin-left:4px}
+.sc-t{font-size:20px;font-weight:600;margin:0}.sc-d{color:var(--mute);margin:4px 0 0;font-size:15px}
+.trend{display:inline-flex;align-items:center;gap:6px;font-weight:700;padding:4px 12px;border-radius:99px;font-size:14px;margin-top:10px;background:var(--soft)}
+.trend.down{color:var(--red)}.trend.up{color:var(--grn)}
+@media(max-width:600px){.score{grid-template-columns:1fr}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="hd">
+    <h1 class="date num"><small>OPSEC de la Team</small><span id="today">…</span></h1>
+    <button class="adm" id="admBtn">Connexion admin</button>
+  </div>
+  <div class="status"><span id="status">Chargement des données…</span> <span class="saving" id="saving"></span></div>
+  <div class="score">
+    <div class="big num" id="avg">–<sup>%</sup></div>
+    <div><p class="sc-t" id="avgT">Moyenne de la Team</p><p class="sc-d" id="avgD">Le niveau moyen d'OPSEC de tous les membres aujourd'hui.</p><span class="trend" id="trend" hidden></span></div>
+  </div>
+</div></header>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin:0 0 12px}
+.sec-h h2{font-size:28px;line-height:1.1;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:52px minmax(0,190px) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font:800 18px Archivo,sans-serif}
+.nm{font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
+.track{position:relative;height:22px;border-radius:99px;background:var(--soft);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1),background .5s}
+.track input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:ew-resize;display:none}
+body.admin .track{height:30px;outline:2px dashed var(--line);outline-offset:3px}
+body.admin .track input{display:block}
+.pct{text-align:right;line-height:1.1}.pct b{font-size:26px;display:block}.pct span{font-size:12px;color:var(--mute);white-space:nowrap}
+.del{display:none;background:none;color:var(--red);padding:0 8px;min-height:36px;font-size:13px}
+body.admin .del{display:inline-block}
+.addbar{display:none;gap:10px;flex-wrap:wrap;margin-top:18px}
+body.admin .addbar{display:flex}
+.addbar input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);font-size:16px}
+.addbar button{background:var(--ink);color:var(--bg)}
+.empty{padding:36px 0;color:var(--mute);text-align:center}
+.hint{display:none;font-size:14px;color:var(--red);margin:0 0 6px;font-weight:600}
+body.admin .hint{display:block}
+@media(max-width:600px){.row{grid-template-columns:44px minmax(0,1fr) 72px;gap:8px 12px}.track{grid-column:1/-1}.av{width:38px;height:38px}.pct b{font-size:22px}}
+</style>
+<section class="band" style="padding-top:clamp(20px,3vw,36px)"><div class="wrap">
+  <div class="sec-h"><h2>Les membres</h2>
+    <div class="legend"><span><i style="background:var(--red)"></i>Critique</span><span><i style="background:var(--amb)"></i>Fragile</span><span><i style="background:#8bc34a"></i>Correct</span><span><i style="background:var(--grn)"></i>Solide</span></div>
+  </div>
+  <p class="hint">Mode admin : fais glisser une barre pour changer le niveau, clique sur un pseudo pour le renommer.</p>
+  <ul class="list" id="list"><li class="empty">Chargement…</li></ul>
+  <form class="addbar" id="addF"><input id="addN" placeholder="Pseudo du nouveau membre" maxlength="40" aria-label="Pseudo du nouveau membre"><button>Ajouter</button></form>
+</div></section>
+
+<style>
+.chart-sec{background:var(--soft)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.fig{position:relative;min-height:340px;margin-top:14px;background:var(--bg);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .15s;transform:translate(-50%,-120%)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="band chart-sec"><div class="wrap">
+  <div class="sec-h"><h2>Évolution jour par jour</h2>
+    <div class="ctl"><label for="who" style="font-size:14px;color:var(--mute)">Afficher</label><select id="who"><option value="">Moyenne de la Team</option></select></div>
+  </div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Courbe de l'OPSEC au fil des jours"></svg><div class="tip" id="tip"></div></div>
+  <p class="note">Un point est enregistré automatiquement chaque jour (et mis à jour dès qu'un admin change un niveau).</p>
+</div></section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1);z-index:9;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<footer class="band"><div class="wrap">OPSEC de la Team · seuls les admins peuvent modifier les niveaux.</div></footer>
+<div class="toast" id="toast"></div>
+<style>
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.box{background:var(--bg);border-radius:18px;padding:26px;width:min(440px,100%);transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+.modal.on .box{transform:none}
+.box h3{margin:0 0 6px;font-size:22px}.box p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.box input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);font-size:16px}
+.box .act{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.box .go{background:var(--ink);color:var(--bg)}.box .no{background:var(--soft)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+.saving{display:none;font-size:13px;color:var(--mute)}body.admin .saving{display:inline}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><form class="box" id="logF">
+  <h3 id="mT">Connexion admin</h3>
+  <p>Colle ton jeton GitHub (accès « Contents : Read and write » sur ce dépôt). Il reste uniquement dans ce navigateur.</p>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Jeton GitHub">
+  <div class="err" id="err"></div>
+  <div class="act"><button type="button" class="no" id="cancel">Annuler</button><button class="go">Se connecter</button></div>
+</form></div>
+
+
+
+<script>
+{
+const OWNER='SharkSharki12',REPO='opsec-team',BRANCH='main',FILE='data.json';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtShort=k=>parseKey(k).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const col=v=>v<25?'var(--red)':v<50?'var(--amb)':v<75?'#8bc34a':'var(--grn)';
+const lab=v=>v<25?'Critique':v<50?'Fragile':v<75?'Correct':'Solide';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';b.forEach(x=>r+=String.fromCharCode(x));return btoa(r)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+let token=store.get('opsec_token'),members=[],hist=[],saveT=null,saving=false,again=false;
+
+const t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#today').textContent=t.charAt(0).toUpperCase()+t.slice(1);
+
+function toast(msg){const e=$('#toast');e.textContent=msg;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const avgOf=ms=>ms.length?Math.round(ms.reduce((a,m)=>a+(+m.level||0),0)/ms.length):null;
+const admin=()=>document.body.classList.contains('admin');
+
+function renderScore(){
+  const a=avgOf(members);
+  $('#avg').innerHTML=(a==null?'–':a)+'<sup>%</sup>';$('#avg').style.color=a==null?'':col(a);
+  $('#avgT').textContent=a==null?'Moyenne de la Team':'Moyenne de la Team · '+lab(a);
+  const past=hist.filter(h=>h.date<dayKey(new Date())).sort((x,y)=>x.date<y.date?-1:1).pop();
+  const tr=$('#trend');
+  if(a==null||!past){tr.hidden=true;return}
+  const d=a-past.avg;tr.hidden=false;
+  tr.className='trend '+(d<0?'down':d>0?'up':'');
+  tr.textContent=(d<0?'▼ ':d>0?'▲ ':'= ')+(d>0?'+':'')+d+' pts depuis le '+fmtShort(past.date);
+}
+function status(){$('#status').textContent=members.length+' membre'+(members.length>1?'s':'')+' suivis'+(admin()?' · mode admin':'')}
+
+function rowHTML(m){
+  return `<li class="row" data-id="${esc(m.id)}"><div class="av"></div><div class="nm"><span class="nmT"></span></div>
+  <div class="track"><div class="fill"></div><input type="range" min="0" max="100" step="1" aria-label="Niveau d'OPSEC"></div>
+  <div class="pct"><b class="num"></b><span></span><button class="del" type="button">Retirer</button></div></li>`;
+}
+function renderList(){
+  const L=$('#list');
+  if(!members.length){L.innerHTML='<li class="empty">Aucun membre pour l\'instant.</li>';fillWho();return}
+  L.querySelector('.empty')?.remove();
+  const ids=new Set(members.map(m=>m.id));
+  L.querySelectorAll('.row').forEach(r=>{if(!ids.has(r.dataset.id))r.remove()});
+  members.forEach((m,i)=>{
+    let r=L.querySelector(`.row[data-id="${CSS.escape(m.id)}"]`);
+    if(!r){L.insertAdjacentHTML('beforeend',rowHTML(m));r=L.lastElementChild;r.style.animationDelay=(i*40)+'ms'}
+    if(L.children[i]!==r)L.insertBefore(r,L.children[i]);
+    const v=Math.max(0,Math.min(100,+m.level||0));
+    r.querySelector('.av').textContent=(m.name||'?').trim().charAt(0).toUpperCase();
+    if(!r.querySelector('.nm').contains(document.activeElement))r.querySelector('.nmT').textContent=m.name||'Sans nom';
+    const rg=r.querySelector('input[type=range]');
+    if(document.activeElement!==rg&&!rg._drag){rg.value=v;paint(r,v)}
+  });
+  fillWho();
+}
+function paint(r,v){const f=r.querySelector('.fill');f.style.width=v+'%';f.style.background=col(v);r.querySelector('.pct b').textContent=v+'%';r.querySelector('.pct span').textContent=lab(v)}
+function fillWho(){
+  const s=$('#who'),cur=s.value;
+  s.innerHTML='<option value="">Moyenne de la Team</option>'+members.map(m=>`<option value="${esc(m.id)}">${esc(m.name||'Sans nom')}</option>`).join('');
+  s.value=members.some(m=>m.id===cur)?cur:'';
+}
+function renderAll(){renderList();renderScore();status();draw()}
+
+/* ---- graphique ---- */
+const svg=$('#svg');
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const pts=hist.slice().sort((a,b)=>a.date<b.date?-1:1);
+  const sel=$('#who').value;
+  if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".5" font-size="15">Le premier point arrive aujourd'hui.</text>`;return}
+  const small=W<520,L=small?30:40,R=16,T=18,B=small?28:34,iw=W-L-R,ih=H-T-B;
+  const n=pts.length,x=i=>L+(n===1?iw/2:i*iw/(n-1)),y=v=>T+ih-(v/100)*ih;
+  let g='';
+  [[0,25,'var(--red)'],[25,50,'var(--amb)'],[50,75,'#8bc34a'],[75,100,'var(--grn)']].forEach(([a,b,c])=>g+=`<rect x="${L}" y="${y(b)}" width="${iw}" height="${y(a)-y(b)}" fill="${c}" opacity=".07"/>`);
+  [0,25,50,75,100].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".55">${v}</text>`);
+  const step=Math.max(1,Math.ceil(n/(small?4:8)));
+  pts.forEach((p,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".55">${esc(fmtShort(p.date))}</text>`});
+  const series=(get,color,w,fill)=>{
+    const ok=pts.map((p,i)=>[i,get(p)]).filter(([,v])=>v!=null);
+    if(!ok.length)return'';
+    const d=ok.map(([i,v],k)=>(k?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+    const area=fill&&ok.length>1?`<path d="${d} L${x(ok[ok.length-1][0])} ${y(0)} L${x(ok[0][0])} ${y(0)} Z" fill="${color}" opacity=".08"/>`:'';
+    return area+`<path class="ln" d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+ok.map(([i,v])=>`<circle cx="${x(i)}" cy="${y(v)}" r="${n>40?2.5:4}" fill="var(--bg)" stroke="${color}" stroke-width="2"/>`).join('');
+  };
+  if(sel){g+=series(p=>p.avg,'currentColor',1.5,false);g+=series(p=>p.levels&&p.levels[sel]!=null?p.levels[sel]:null,'var(--blu)',3,true)}
+  else g+=series(p=>p.avg,'var(--red)',3,true);
+  g+=`<rect id="hit" x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const lns=svg.querySelectorAll('.ln'),ln=lns[lns.length-1];
+  if(ln&&!svg._drawn){const len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.1s ease';ln.style.strokeDashoffset=0;svg._drawn=true}
+  const tip=$('#tip'),name=sel?(members.find(m=>m.id===sel)||{}).name:'';
+  const hit=svg.querySelector('#hit');
+  hit.onpointermove=e=>{
+    const rx=e.clientX-svg.getBoundingClientRect().left;const i=Math.max(0,Math.min(n-1,Math.round(n===1?0:(rx-L)/iw*(n-1))));const p=pts[i];
+    const v=sel?(p.levels||{})[sel]:p.avg;
+    tip.textContent=fmtShort(p.date)+' · '+(sel?(name||'Membre')+' : ':'Moyenne : ')+(v==null?'–':v+'%');
+    tip.style.left=x(i)+'px';tip.style.top=y(v==null?0:v)+'px';tip.style.opacity=1;
+  };
+  hit.onpointerleave=()=>tip.style.opacity=0;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('#who').onchange=()=>{svg._drawn=false;draw()};
+
+/* ---- GitHub ---- */
+const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(opt.headers||{})}});
+function apply(d){members=(d.members||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));hist=(d.history||[]).filter(h=>h&&h.date&&h.avg!=null);renderAll()}
+async function loadPublic(){
+  const urls=[`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}?t=${Date.now()}`,`${FILE}?t=${Date.now()}`];
+  for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){apply(await r.json());return true}}catch(e){}}
+  $('#status').textContent='Impossible de charger les données.';$('#list').innerHTML='<li class="empty">Données indisponibles.</li>';return false;
+}
+async function readRemote(){
+  const r=await gh(`/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`,{cache:'no-store'});
+  if(!r.ok)throw new Error('read '+r.status);
+  const j=await r.json();return{sha:j.sha,data:JSON.parse(b64d(j.content))};
+}
+function queueSave(msg){
+  clearTimeout(saveT);$('#saving').textContent='· enregistrement…';
+  saveT=setTimeout(()=>doSave(msg),700);
+}
+async function doSave(msg){
+  if(saving){again=true;return}
+  saving=true;
+  try{
+    for(let tries=0;tries<3;tries++){
+      const {sha,data}=await readRemote();
+      const k=dayKey(new Date()),levels={};members.forEach(m=>levels[m.id]=+m.level||0);
+      let h=(data.history||[]).filter(x=>x.date!==k);h.push({date:k,avg:avgOf(members),levels});h.sort((a,b)=>a.date<b.date?-1:1);
+      const out={members,history:h};
+      const r=await gh(`/contents/${FILE}`,{method:'PUT',body:JSON.stringify({message:msg||'Mise à jour OPSEC',content:b64e(JSON.stringify(out,null,2)+'\n'),sha,branch:BRANCH})});
+      if(r.ok){hist=h;renderScore();draw();$('#saving').textContent='· enregistré ✓';break}
+      if(r.status!==409&&r.status!==422)throw new Error('write '+r.status);
+    }
+  }catch(e){console.warn(e);$('#saving').textContent='· échec de l\'enregistrement';toast('Enregistrement impossible — vérifie ton jeton')}
+  saving=false;if(again){again=false;doSave(msg)}
+}
+
+/* ---- connexion admin ---- */
+const modal=$('#modal');
+function openModal(){modal.classList.add('on');$('#err').textContent='';$('#tok').value='';setTimeout(()=>$('#tok').focus(),50)}
+function closeModal(){modal.classList.remove('on');$('#admBtn').focus()}
+async function enterAdmin(tk,quiet){
+  token=tk;
+  try{
+    const r=await gh('');if(!r.ok)throw 0;
+    const j=await r.json();if(!j.permissions||!j.permissions.push)throw 0;
+    const {data}=await readRemote();apply(data);
+    store.set('opsec_token',tk);document.body.classList.add('admin');$('#admBtn').textContent='Quitter le mode admin';status();
+    if(!quiet)toast('Mode admin activé');return true;
+  }catch(e){token=null;if(quiet)store.set('opsec_token',null);return false}
+}
+$('#admBtn').onclick=()=>{
+  if(admin()){document.body.classList.remove('admin');token=null;store.set('opsec_token',null);$('#admBtn').textContent='Connexion admin';status();toast('Déconnecté');return}
+  openModal();
+};
+$('#cancel').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeModal()});
+$('#logF').onsubmit=async e=>{
+  e.preventDefault();const tk=$('#tok').value.trim();if(!tk)return;
+  $('#err').textContent='Vérification…';
+  if(await enterAdmin(tk))closeModal();else $('#err').textContent='Jeton refusé ou sans droit d\'écriture sur '+REPO+'.';
+};
+
+/* ---- actions admin ---- */
+$('#list').addEventListener('input',e=>{if(e.target.type!=='range')return;e.target._drag=true;paint(e.target.closest('.row'),+e.target.value)});
+$('#list').addEventListener('change',e=>{
+  if(e.target.type!=='range')return;const r=e.target.closest('.row'),v=+e.target.value;e.target._drag=false;
+  const m=members.find(x=>x.id===r.dataset.id);if(!m||m.level===v)return;
+  m.level=v;renderScore();queueSave(`OPSEC : ${m.name} → ${v}%`);toast((m.name||'Membre')+' → '+v+'%');
+});
+$('#list').addEventListener('click',e=>{
+  const r=e.target.closest('.row');if(!r||!admin())return;
+  const id=r.dataset.id,m=members.find(x=>x.id===id);
+  if(e.target.classList.contains('del')){
+    if(e.target.dataset.sure){members=members.filter(x=>x.id!==id);renderAll();queueSave(`Retrait de ${m?.name}`);toast((m?.name||'Membre')+' retiré')}
+    else{e.target.dataset.sure=1;e.target.textContent='Confirmer ?';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent='Retirer'}},3000)}
+    return;
+  }
+  if(e.target.classList.contains('nmT')&&m){
+    const nm=r.querySelector('.nm'),inp=document.createElement('input');inp.value=m.name||'';inp.maxLength=40;inp.setAttribute('aria-label','Pseudo');
+    nm.replaceChildren(inp);inp.focus();inp.select();
+    const done=save=>{const v=inp.value.trim();nm.innerHTML='<span class="nmT"></span>';
+      if(save&&v&&v!==m.name){const old=m.name;m.name=v;renderList();queueSave(`Renommage ${old} → ${v}`);toast('Renommé en '+v)}else nm.firstChild.textContent=m.name||'Sans nom'};
+    inp.onkeydown=k=>{if(k.key==='Enter')inp.blur();if(k.key==='Escape'){inp.onblur=null;done(false)}};
+    inp.onblur=()=>done(true);
+  }
+});
+$('#addF').onsubmit=e=>{
+  e.preventDefault();const v=$('#addN').value.trim();if(!v)return;
+  const id='m'+Date.now().toString(36);
+  members.push({id,name:v,level:50,order:Date.now()});$('#addN').value='';renderAll();queueSave(`Ajout de ${v}`);toast(v+' ajouté à la Team');
+};
+
+/* ---- démarrage ---- */
+(async()=>{
+  await loadPublic();
+  if(token)await enterAdmin(token,true);
+})();
+}
+</script>
+</body>
+</html>

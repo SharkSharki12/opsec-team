@@ -1,0 +1,54 @@
+{
+  "members": [
+    {
+      "id": "sharky",
+      "name": "Sharky",
+      "level": 50,
+      "order": 1
+    },
+    {
+      "id": "franceball",
+      "name": "Franceball",
+      "level": 50,
+      "order": 2
+    },
+    {
+      "id": "rafale",
+      "name": "Rafale",
+      "level": 50,
+      "order": 3
+    },
+    {
+      "id": "frostos",
+      "name": "Frostos",
+      "level": 50,
+      "order": 4
+    },
+    {
+      "id": "bismarck",
+      "name": "Bismarck",
+      "level": 50,
+      "order": 5
+    },
+    {
+      "id": "aurele",
+      "name": "Aurèle",
+      "level": 50,
+      "order": 6
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "avg": 50,
+      "levels": {
+        "sharky": 50,
+        "franceball": 50,
+        "rafale": 50,
+        "frostos": 50,
+        "bismarck": 50,
+        "aurele": 50
+      }
+    }
+  ]
+}
