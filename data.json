@@ -21,7 +21,7 @@
     {
       "id": "frostos",
       "name": "Frostos",
-      "level": 50,
+      "level": 8,
       "order": 4
     },
     {
@@ -40,12 +40,12 @@
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 73,
+      "avg": 66,
       "levels": {
         "sharky": 96,
         "franceball": 92,
         "rafale": 98,
-        "frostos": 50,
+        "frostos": 8,
         "bismarck": 50,
         "aurele": 50
       }
