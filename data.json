@@ -27,7 +27,7 @@
     {
       "id": "bismarck",
       "name": "Bismarck",
-      "level": 30,
+      "level": 24,
       "order": 5
     },
     {
@@ -82,13 +82,13 @@
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 71,
+      "avg": 70,
       "levels": {
         "sharky": 84,
         "franceball": 78,
         "rafale": 71,
         "frostos": 4,
-        "bismarck": 30,
+        "bismarck": 24,
         "aurele": 98,
         "mmxihh82z": 79,
         "mmxihhjci": 98,
