@@ -59,12 +59,18 @@
       "name": "Littelmask",
       "level": 19,
       "order": 1796963211516
+    },
+    {
+      "id": "mmxihiddm",
+      "name": "Beltitan",
+      "level": 50,
+      "order": 1796963228986
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 77,
+      "avg": 75,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -75,7 +81,8 @@
         "mmxihh82z": 97,
         "mmxihhjci": 99,
         "mmxihhokj": 100,
-        "mmxihhzwc": 19
+        "mmxihhzwc": 19,
+        "mmxihiddm": 50
       }
     }
   ]
