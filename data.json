@@ -65,12 +65,18 @@
       "name": "Beltitan",
       "level": 100,
       "order": 1796963228986
+    },
+    {
+      "id": "mmxihj6wb",
+      "name": "Rixou",
+      "level": 50,
+      "order": 1796963267243
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 79,
+      "avg": 77,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -82,7 +88,8 @@
         "mmxihhjci": 99,
         "mmxihhokj": 100,
         "mmxihhzwc": 19,
-        "mmxihiddm": 100
+        "mmxihiddm": 100,
+        "mmxihj6wb": 50
       }
     }
   ]
