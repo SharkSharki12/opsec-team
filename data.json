@@ -47,12 +47,18 @@
       "name": "Yuzuu",
       "level": 99,
       "order": 1796963190066
+    },
+    {
+      "id": "mmxihhokj",
+      "name": "GABS",
+      "level": 50,
+      "order": 1796963196835
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 82,
+      "avg": 78,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -61,7 +67,8 @@
         "bismarck": 64,
         "aurele": 99,
         "mmxihh82z": 97,
-        "mmxihhjci": 99
+        "mmxihhjci": 99,
+        "mmxihhokj": 50
       }
     }
   ]
