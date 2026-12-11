@@ -45,14 +45,14 @@
     {
       "id": "mmxihhjci",
       "name": "Yuzuu",
-      "level": 50,
+      "level": 100,
       "order": 1796963190066
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 76,
+      "avg": 82,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -61,7 +61,7 @@
         "bismarck": 64,
         "aurele": 99,
         "mmxihh82z": 97,
-        "mmxihhjci": 50
+        "mmxihhjci": 100
       }
     }
   ]
