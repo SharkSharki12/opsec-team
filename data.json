@@ -63,14 +63,14 @@
     {
       "id": "mmxihiddm",
       "name": "Beltitan",
-      "level": 50,
+      "level": 100,
       "order": 1796963228986
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 75,
+      "avg": 79,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -82,7 +82,7 @@
         "mmxihhjci": 99,
         "mmxihhokj": 100,
         "mmxihhzwc": 19,
-        "mmxihiddm": 50
+        "mmxihiddm": 100
       }
     }
   ]
