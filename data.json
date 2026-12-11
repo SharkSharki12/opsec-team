@@ -53,12 +53,18 @@
       "name": "GABS",
       "level": 100,
       "order": 1796963196835
+    },
+    {
+      "id": "mmxihhzwc",
+      "name": "Littelmask",
+      "level": 50,
+      "order": 1796963211516
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 84,
+      "avg": 80,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -68,7 +74,8 @@
         "aurele": 99,
         "mmxihh82z": 97,
         "mmxihhjci": 99,
-        "mmxihhokj": 100
+        "mmxihhokj": 100,
+        "mmxihhzwc": 50
       }
     }
   ]
