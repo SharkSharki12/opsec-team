@@ -15,7 +15,7 @@
     {
       "id": "rafale",
       "name": "Rafale",
-      "level": 50,
+      "level": 98,
       "order": 3
     },
     {
@@ -40,11 +40,11 @@
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 65,
+      "avg": 73,
       "levels": {
         "sharky": 96,
         "franceball": 92,
-        "rafale": 50,
+        "rafale": 98,
         "frostos": 50,
         "bismarck": 50,
         "aurele": 50
