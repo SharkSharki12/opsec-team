@@ -71,12 +71,18 @@
       "name": "Rixou",
       "level": 86,
       "order": 1796963267243
+    },
+    {
+      "id": "mmxje8iuy",
+      "name": "Sworeli",
+      "level": 50,
+      "order": 1797018196858
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 68,
+      "avg": 67,
       "levels": {
         "sharky": 78,
         "franceball": 76,
@@ -89,7 +95,8 @@
         "mmxihhokj": 83,
         "mmxihhzwc": 16,
         "mmxihiddm": 92,
-        "mmxihj6wb": 86
+        "mmxihj6wb": 86,
+        "mmxje8iuy": 50
       }
     }
   ]
