@@ -57,14 +57,14 @@
     {
       "id": "mmxihhzwc",
       "name": "Littelmask",
-      "level": 50,
+      "level": 19,
       "order": 1796963211516
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 80,
+      "avg": 77,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -75,7 +75,7 @@
         "mmxihh82z": 97,
         "mmxihhjci": 99,
         "mmxihhokj": 100,
-        "mmxihhzwc": 50
+        "mmxihhzwc": 19
       }
     }
   ]
