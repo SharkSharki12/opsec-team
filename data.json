@@ -9,7 +9,7 @@
     {
       "id": "franceball",
       "name": "Franceball",
-      "level": 92,
+      "level": 86,
       "order": 2
     },
     {
@@ -79,7 +79,7 @@
       "avg": 81,
       "levels": {
         "sharky": 96,
-        "franceball": 92,
+        "franceball": 86,
         "rafale": 98,
         "frostos": 8,
         "bismarck": 64,
