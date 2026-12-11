@@ -41,12 +41,18 @@
       "name": "EvaloPit",
       "level": 97,
       "order": 1796963175467
+    },
+    {
+      "id": "mmxihhjci",
+      "name": "Yuzuu",
+      "level": 50,
+      "order": 1796963190066
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 79,
+      "avg": 76,
       "levels": {
         "sharky": 96,
         "franceball": 92,
@@ -54,7 +60,8 @@
         "frostos": 8,
         "bismarck": 64,
         "aurele": 99,
-        "mmxihh82z": 97
+        "mmxihh82z": 97,
+        "mmxihhjci": 50
       }
     }
   ]
