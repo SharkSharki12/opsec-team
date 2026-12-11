@@ -15,7 +15,7 @@
     {
       "id": "rafale",
       "name": "Rafale",
-      "level": 76,
+      "level": 71,
       "order": 3
     },
     {
@@ -80,7 +80,7 @@
       "levels": {
         "sharky": 83,
         "franceball": 86,
-        "rafale": 76,
+        "rafale": 71,
         "frostos": 8,
         "bismarck": 34,
         "aurele": 100,
