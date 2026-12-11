@@ -3,7 +3,7 @@
     {
       "id": "sharky",
       "name": "Sharky",
-      "level": 50,
+      "level": 96,
       "order": 1
     },
     {
@@ -40,9 +40,9 @@
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 50,
+      "avg": 58,
       "levels": {
-        "sharky": 50,
+        "sharky": 96,
         "franceball": 50,
         "rafale": 50,
         "frostos": 50,
