@@ -33,21 +33,21 @@
     {
       "id": "aurele",
       "name": "Aurèle",
-      "level": 50,
+      "level": 99,
       "order": 6
     }
   ],
   "history": [
     {
       "date": "2026-12-11",
-      "avg": 68,
+      "avg": 76,
       "levels": {
         "sharky": 96,
         "franceball": 92,
         "rafale": 98,
         "frostos": 8,
         "bismarck": 64,
-        "aurele": 50
+        "aurele": 99
       }
     }
   ]
