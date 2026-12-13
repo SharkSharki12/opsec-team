@@ -77,6 +77,12 @@
       "name": "Sworeli",
       "level": 99,
       "order": 1797018196858
+    },
+    {
+      "id": "mmxma0x4k",
+      "name": "Popolito",
+      "level": 50,
+      "order": 1797192522164
     }
   ],
   "history": [
@@ -120,7 +126,7 @@
     },
     {
       "date": "2026-12-13",
-      "avg": 70,
+      "avg": 69,
       "levels": {
         "sharky": 84,
         "franceball": 78,
@@ -134,7 +140,8 @@
         "mmxihhzwc": 16,
         "mmxihiddm": 92,
         "mmxihj6wb": 86,
-        "mmxje8iuy": 99
+        "mmxje8iuy": 99,
+        "mmxma0x4k": 50
       }
     }
   ]
