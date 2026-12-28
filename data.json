@@ -9,7 +9,7 @@
     {
       "id": "franceball",
       "name": "Franceball",
-      "level": 78,
+      "level": 68,
       "order": 2
     },
     {
@@ -426,10 +426,10 @@
     },
     {
       "date": "2026-12-28",
-      "avg": 70,
+      "avg": 69,
       "levels": {
         "sharky": 84,
-        "franceball": 78,
+        "franceball": 68,
         "rafale": 56,
         "frostos": 4,
         "bismarck": 24,
