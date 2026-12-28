@@ -69,13 +69,13 @@
     {
       "id": "mmxihj6wb",
       "name": "Rixou",
-      "level": 88,
+      "level": 87,
       "order": 1796963267243
     },
     {
       "id": "mmxje8iuy",
       "name": "Sworeli",
-      "level": 79,
+      "level": 91,
       "order": 1797018196858
     },
     {
@@ -426,7 +426,7 @@
     },
     {
       "date": "2026-12-28",
-      "avg": 62,
+      "avg": 63,
       "levels": {
         "sharky": 73,
         "franceball": 68,
@@ -439,8 +439,8 @@
         "mmxihhokj": 28,
         "mmxihhzwc": 16,
         "mmxihiddm": 97,
-        "mmxihj6wb": 88,
-        "mmxje8iuy": 79,
+        "mmxihj6wb": 87,
+        "mmxje8iuy": 91,
         "mmxma0x4k": 98
       }
     }
